@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AimHead V2 - VIP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <audio id="background-music" loop>
+        <source src="https://files.catbox.moe/wody9q.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+    <div class="menu-container">
+        <div class="menu-header">
+            <h1 class="title">
+                <span class="title-main">AIMHEAD V2 - VIP</span>
+                <span class="title-flag">🇻🇳</span>
+            </h1>
+            <div class="header-controls">
+                <button class="control-btn settings-btn" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="control-btn minimize-btn" onclick="minimizeMenu()">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+        <div class="performance-monitor">
+            <div class="perf-item">
+                <span class="perf-label">CPU:</span>
+                <span class="perf-value" id="cpu-usage">45%</span>
+            </div>
+            <div class="perf-item">
+                <span class="perf-label">FPS:</span>
+                <span class="perf-value" id="fps-counter">144</span>
+            </div>
+            <div class="perf-item">
+                <span class="perf-label">PING:</span>
+                <span class="perf-value" id="ping-value">28ms</span>
+            </div>
+        </div>
+		<div class="target-display inside">
+    <div class="human-silhouette">
+        <div class="target-dot head-dot" data-part="head"></div>
+        <div class="target-dot shoulder-dot" data-part="shoulder"></div>
+        <div class="target-dot arm-left-dot" data-part="arms"></div>
+        <div class="target-dot arm-right-dot" data-part="arms"></div>
+        <div class="target-dot torso-dot" data-part="torso"></div>
+        <div class="target-dot leg-left-dot" data-part="legs"></div>
+        <div class="target-dot leg-right-dot" data-part="legs"></div>
+    </div>
+</div>
+        <div class="features-section">
+            <h3 class="section-title">Chức Năng AimHead V2 ⚙️</h3>
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-crosshairs"></i>
+                    <span>Aim Đầu</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="aim-head" class="toggle-input">
+                    <label for="aim-head" class="toggle-label" data-feature="head"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-hand-paper"></i>
+                    <span>Aim Ngực</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="aim-shoulder" class="toggle-input">
+                    <label for="aim-shoulder" class="toggle-label" data-feature="shoulder"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-lock"></i>
+                    <span>Aim Vai</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="aim-arms" class="toggle-input">
+                    <label for="aim-arms" class="toggle-label" data-feature="arms"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Aim Body</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="aim-torso" class="toggle-input">
+                    <label for="aim-torso" class="toggle-label" data-feature="torso"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Aim Chân</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="aim-legs" class="toggle-input">
+                    <label for="aim-legs" class="toggle-label" data-feature="legs"></label>
+                </div>
+            </div>
+        </div>
+        <div class="features-section">
+            <h3 class="section-title">Chức Năng Hỗ Trợ</h3>
+            
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-eye"></i>
+                    <span>Nhẹ Tâm</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="esp-vision" class="toggle-input">
+                    <label for="esp-vision" class="toggle-label" data-feature="esp"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Mượt Máy</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="speed-hack" class="toggle-input">
+                    <label for="speed-hack" class="toggle-label" data-feature="speed"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Tăng FPS</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="no-recoil" class="toggle-input">
+                    <label for="no-recoil" class="toggle-label" data-feature="recoil"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-ghost"></i>
+                    <span>Bám Đầu</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="wall-hack" class="toggle-input">
+                    <label for="wall-hack" class="toggle-label" data-feature="wallhack"></label>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-label">
+                    <i class="fas fa-fire"></i>
+                    <span>Tăng CPU Máy</span>
+                </div>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="auto-fire" class="toggle-input">
+                    <label for="auto-fire" class="toggle-label" data-feature="autofire"></label>
+                </div>
+            </div>
+        </div>
+        <div class="audio-controls">
+            <h3 class="section-title">Âm thanh</h3>
+            <div class="audio-row">
+                <button class="audio-btn" id="music-toggle">
+                    <i class="fas fa-play"></i>
+                    <span>Bật Nhạc</span>
+                </button>
+                <div class="volume-control">
+                    <i class="fas fa-volume-down"></i>
+                    <input type="range" id="volume-slider" min="0" max="100" value="50" class="volume-slider">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="action-btn export-btn" onclick="exportConfig()">
+                <i class="fas fa-download"></i>
+                <span>Xuất Config</span>
+            </button>
+            <button class="action-btn import-btn" onclick="importConfig()">
+                <i class="fas fa-upload"></i>
+                <span>Nhập Config</span>
+            </button>
+        </div>
+    </div>
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button class="close-btn" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label for="theme-select">Theme:</label>
+                <select id="theme-select" class="setting-select">
+                    <option value="default">Default</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="purple">Purple</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="particles-toggle">Particles:</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="particles-toggle" class="toggle-input" checked>
+                    <label for="particles-toggle" class="toggle-label"></label>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label for="sound-effects">Sound Effects:</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="sound-effects" class="toggle-input" checked>
+                    <label for="sound-effects" class="toggle-label"></label>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label for="opacity-slider">Menu Opacity:</label>
+                <input type="range" id="opacity-slider" min="50" max="100" value="90" class="setting-slider">
+            </div>
+        </div>
+    </div>
+    <div class="notification-container" id="notification-container"></div>
+    <input type="file" id="config-file-input" accept=".json" style="display: none;">
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+	<script>
+(function () {
+  "use strict";
+
+  const API_URL = "https://api-server-key.tranphat1357t.workers.dev";
+
+  // ===== DEVICE ID =====
+  function getDeviceId() {
+    let id = localStorage.getItem("device_id");
+
+    if (!id) {
+      id =
+        "DEV-" +
+        Math.random().toString(36).substring(2, 10).toUpperCase();
+
+      localStorage.setItem("device_id", id);
+    }
+
+    return id;
+  }
+
+  // ===== TIME =====
+  function getTime() {
+    return new Date().toLocaleString("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
+    });
+  }
+
+  // ===== DEVICE =====
+  function getDevice() {
+    return navigator.platform + " | " + navigator.userAgent.slice(0, 35);
+  }
+
+  // ===== CREATE UI =====
+  const overlay = document.createElement("div");
+
+  overlay.innerHTML = `
+<style>
+
+#eliteUI{
+    position:fixed;
+    inset:0;
+    z-index:9999999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,#111827,#000);
+
+    backdrop-filter:blur(8px);
+
+    font-family:'Exo 2',sans-serif;
+}
+
+.elite-box{
+
+    width:92%;
+    max-width:380px;
+
+    padding:24px;
+
+    border-radius:26px;
+
+    background:rgba(10,10,20,.75);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 0 30px rgba(140,0,255,.35),
+    0 0 80px rgba(0,140,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.95) translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.elite-title{
+
+    text-align:center;
+
+    font-size:28px;
+    font-weight:800;
+
+    margin-bottom:18px;
+
+    font-family:'Orbitron',sans-serif;
+
+    background:linear-gradient(45deg,#00eaff,#9d4dff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.elite-label{
+
+    font-size:12px;
+
+    color:#aaa;
+
+    margin-bottom:6px;
+    margin-top:10px;
+}
+
+.elite-input{
+
+    width:100%;
+
+    height:48px;
+
+    border:none;
+    outline:none;
+
+    border-radius:14px;
+
+    padding:0 14px;
+
+    background:#060b16;
+
+    color:#fff;
+
+    font-size:14px;
+
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.elite-row{
+    display:flex;
+    gap:8px;
+}
+
+.elite-btn{
+
+    flex:1;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:700;
+
+    transition:.25s;
+
+    background:
+    linear-gradient(45deg,#7c3aed,#2563eb);
+
+    box-shadow:
+    0 0 20px rgba(124,58,237,.35);
+}
+
+.elite-btn:hover{
+    transform:translateY(-2px);
+}
+
+.elite-btn.gray{
+    background:#111827;
+}
+
+.elite-btn.red{
+    background:
+    linear-gradient(45deg,#ff004c,#ff4d6d);
+}
+
+.elite-status{
+
+    margin-top:14px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    color:#00ff99;
+}
+
+.elite-info{
+
+    margin-top:12px;
+
+    padding:10px;
+
+    border-radius:14px;
+
+    background:#050816;
+
+    color:#888;
+
+    font-size:11px;
+
+    line-height:1.7;
+
+    word-break:break-all;
+}
+
+.elite-time{
+
+    margin-top:10px;
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:11px;
+}
+
+</style>
+
+<div id="eliteUI">
+    <div class="elite-box">
+
+        <div class="elite-title">
+            AimHead V2 - VIP
+        </div>
+
+        <div class="elite-label">
+            NHẬP KEY
+        </div>
+
+        <div class="elite-row">
+            <input
+                id="keyInput"
+                class="elite-input"
+                placeholder="VIP-XXXX-XXXX"
+            >
+
+            <button id="pasteBtn" class="elite-btn gray">
+                DÁN
+            </button>
+        </div>
+
+        <div class="elite-label">
+            UID THIẾT BỊ
+        </div>
+
+        <div class="elite-row">
+            <input
+                id="deviceId"
+                class="elite-input"
+                readonly
+            >
+
+            <button id="copyBtn" class="elite-btn gray">
+                COPY
+            </button>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="elite-row">
+            <button id="checkBtn" class="elite-btn">
+                CHECK
+            </button>
+
+            <button id="activeBtn" class="elite-btn">
+                MỞ
+            </button>
+        </div>
+
+        <div style="height:8px"></div>
+
+        <button id="resetBtn" class="elite-btn red" style="width:100%">
+            RESET
+        </button>
+
+        <div class="elite-info">
+            UID:
+            <span id="uid"></span>
+            <br>
+
+            DEVICE:
+            <span id="device"></span>
+        </div>
+
+        <div id="status" class="elite-status">
+            Đang chờ kích hoạt...
+        </div>
+
+        <div id="time" class="elite-time"></div>
+
+    </div>
+</div>
+`;
+
+  document.body.appendChild(overlay);
+
+  document.body.style.overflow = "hidden";
+
+  // ===== SET INFO =====
+
+  const deviceId = getDeviceId();
+
+  document.getElementById("deviceId").value = deviceId;
+
+  document.getElementById("uid").innerText = deviceId;
+
+  document.getElementById("device").innerText = getDevice();
+
+  // ===== CLOCK =====
+
+  setInterval(() => {
+    document.getElementById("time").innerText = getTime();
+  }, 1000);
+
+  // ===== API =====
+
+  async function verifyKey(key) {
+
+    const res = await fetch(API_URL + "/api/verify", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        key,
+        deviceId,
+      }),
+    });
+
+    return res.json();
+  }
+
+  async function activateKey(key) {
+
+    const res = await fetch(API_URL + "/api/activate", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        key,
+        deviceId,
+      }),
+    });
+
+    return res.json();
+  }
+
+  // ===== ELEMENT =====
+
+  const status = document.getElementById("status");
+
+  // ===== PASTE =====
+
+  document.getElementById("pasteBtn").onclick = async () => {
+
+    try{
+
+      const text = await navigator.clipboard.readText();
+
+      document.getElementById("keyInput").value = text;
+
+    }catch{
+
+      status.innerText = "❌ Không thể dán";
+
+    }
+  };
+
+  // ===== COPY UID =====
+
+  document.getElementById("copyBtn").onclick = () => {
+
+    navigator.clipboard.writeText(deviceId);
+
+    status.innerText = "📋 Đã copy UID";
+  };
+
+  // ===== RESET =====
+
+  document.getElementById("resetBtn").onclick = () => {
+
+    localStorage.removeItem("vip_key");
+
+    location.reload();
+  };
+
+  // ===== CHECK =====
+
+  document.getElementById("checkBtn").onclick = async () => {
+
+    const key =
+      document.getElementById("keyInput").value.trim();
+
+    if (!key) {
+
+      status.innerText = "❌ Nhập key";
+
+      return;
+    }
+
+    status.innerText = "⏳ Đang kiểm tra...";
+
+    try {
+
+      const res = await verifyKey(key);
+
+      if (res.ok) {
+
+        status.innerText = "✅ Key hợp lệ";
+
+      } else {
+
+        status.innerText =
+          "❌ " + (res.error || "Key lỗi");
+      }
+
+    } catch {
+
+      status.innerText = "❌ Lỗi kết nối";
+    }
+  };
+
+  // ===== ACTIVE =====
+
+  document.getElementById("activeBtn").onclick = async () => {
+
+    const key =
+      document.getElementById("keyInput").value.trim();
+
+    if (!key) {
+
+      status.innerText = "❌ Nhập key";
+
+      return;
+    }
+
+    status.innerText = "⚡ Đang kích hoạt...";
+
+    try {
+
+      const res = await activateKey(key);
+
+      if (res.ok) {
+
+        localStorage.setItem("vip_key", key);
+
+        status.innerText = "✅ Kích hoạt thành công";
+
+        setTimeout(() => {
+
+          document.getElementById("eliteUI").remove();
+
+          document.body.style.overflow = "auto";
+
+        }, 1000);
+
+      } else {
+
+        status.innerText =
+          "❌ " + (res.error || "Kích hoạt lỗi");
+      }
+
+    } catch {
+
+      status.innerText = "❌ Không thể kết nối API";
+    }
+  };
+
+  // ===== AUTO LOGIN =====
+
+  (async () => {
+
+    const key = localStorage.getItem("vip_key");
+
+    if (!key) return;
+
+    try {
+
+      const res = await verifyKey(key);
+
+      if (res.ok) {
+
+        document.getElementById("eliteUI").remove();
+
+        document.body.style.overflow = "auto";
+      }
+
+    } catch {}
+  })();
+
+})();
+</script>
+
+</body>
+</html>
